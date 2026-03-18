@@ -130,6 +130,94 @@ podcast-to-video/
 
 ---
 
+## Remotion Studio 활용
+
+렌더 전에 Studio로 실시간 프리뷰를 확인할 수 있습니다.
+
+```bash
+# Studio 단독 실행
+npx remotion studio src/index.ts
+```
+
+브라우저에서 `http://localhost:3000` 접속 → 타임라인을 드래그하며 자막·챕터 타이밍 확인.
+
+### Studio에서 챕터 타이밍 조정하는 법
+
+1. Studio에서 챕터 카드가 바뀌는 지점의 프레임 번호를 확인
+2. 프레임 ÷ 30 = 초, 초를 `"mm:ss"` 형식으로 변환
+3. `scripts/<name>.json`의 `chapters[].time` 수정
+4. `node make.mjs <name> --render-only` 로 재렌더 (전사 생략)
+
+### Remotion 핵심 개념
+
+| 개념 | 설명 |
+|------|------|
+| `useCurrentFrame()` | 현재 프레임 번호 (0부터 시작) |
+| `useVideoConfig()` | fps, width, height 등 영상 설정 |
+| `interpolate()` | 프레임 기반 값 보간 (애니메이션) |
+| `spring()` | 물리 기반 스프링 애니메이션 |
+| `staticFile()` | `public/` 폴더의 파일 참조 |
+| `calculateMetadata` | 오디오 길이에 따라 영상 길이 동적 설정 |
+
+### `PodcastVideo.tsx` 수정 포인트
+
+| 항목 | 위치 | 변수/상수 |
+|------|------|-----------|
+| 레이아웃 좌표 | `L` 상수 (69번째 줄) | `CARD_TOP`, `WAVE_TOP` 등 |
+| 웨이브폼 막대 수 | `BAR_COUNT` | 기본값 34 |
+| 장면 전환 플래시 길이 | `FLASH_FRAMES` | 기본값 10프레임 |
+| 자막 폰트 크기 | `SubtitleBox` 컴포넌트 | `fontSize: 58` |
+| 챕터 카드 제목 크기 | `ChapterCard` 컴포넌트 | `fontSize: 78` |
+
+---
+
+## Claude Code 스킬로 빠르게 작업하기
+
+이 프로젝트는 **Claude Code CLI**와 함께 쓸 때 가장 편합니다.
+Claude Code를 처음 쓴다면: [claude.ai/code](https://claude.ai/code)
+
+### 추천 워크플로우
+
+```
+1. Claude Code에서 이 프로젝트 디렉토리를 열기
+2. 챕터 JSON 초안을 Claude에게 작성 요청
+3. make.mjs 실행 → Studio 확인 → 수정 요청 → 재렌더
+```
+
+### 유용한 프롬프트 예시
+
+```
+"scripts/my-episode.json 챕터 시간대를 자막 파일 기준으로 다시 잡아줘"
+
+"PodcastVideo.tsx에서 챕터 카드 배경을 더 어둡게 바꿔줘"
+
+"transcribe.mjs를 수정해서 자막 최대 글자수를 20자로 제한해줘"
+```
+
+### `.claude/commands/` 로컬 스킬 추가
+
+자주 쓰는 작업은 슬래시 커맨드로 등록하면 편합니다:
+
+```bash
+mkdir -p .claude/skills/render
+```
+
+`.claude/skills/render/SKILL.md`:
+
+```markdown
+---
+name: render
+description: 현재 에피소드 렌더링 실행
+---
+
+scripts/ 폴더의 JSON 파일을 확인하고,
+node make.mjs <name> --render-only 를 실행하세요.
+```
+
+등록 후 Claude Code에서 `/render` 로 호출.
+
+---
+
 ## 커스터마이징
 
 ### 챕터 카드 비활성화
