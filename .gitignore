@@ -1,0 +1,9 @@
+node_modules/
+out/
+public/audio/
+scripts/active.json
+.env
+*.mp3
+*.mp4
+*.m4a
+*.wav

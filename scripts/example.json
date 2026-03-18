@@ -1,0 +1,13 @@
+{
+  "_comment": "audio: public/audio/ 안에 넣은 파일명. time: mm:ss 형식",
+  "audio": "my-episode-fast.mp3",
+  "speed": 1.2,
+  "output": "out/my-episode.mp4",
+  "chapters": [
+    { "time": "0:00",  "emoji": "🎙️", "label": "오프닝",   "title": "제목을\n여기에",      "accent": "#34d399" },
+    { "time": "2:30",  "emoji": "🔍", "label": "문제 정의", "title": "기존 방식의\n한계",   "accent": "#f59e0b" },
+    { "time": "5:00",  "emoji": "💡", "label": "해결책",    "title": "새로운\n접근법",      "accent": "#a78bfa" },
+    { "time": "8:00",  "emoji": "📊", "label": "결과",      "title": "실험 결과\n& 성능",   "accent": "#f472b6" },
+    { "time": "11:00", "emoji": "🌟", "label": "결론",      "title": "핵심\n인사이트",      "accent": "#60a5fa" }
+  ]
+}
